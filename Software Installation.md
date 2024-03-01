@@ -1,4 +1,4 @@
-## 3. Software Installation
+## Software Installation
 
 | Library         | Version |
 | --------------- | ------- |
