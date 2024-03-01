@@ -1,4 +1,3 @@
-## 3. Software Overview 
 ### Optimizations
 ---
 ####  First Python Version

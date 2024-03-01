@@ -1,4 +1,3 @@
-## Software Installation
 
 | Library         | Version |
 | --------------- | ------- |
