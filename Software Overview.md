@@ -89,7 +89,7 @@ In the decision algorithm, the image was first reduced and grayscaled to speed u
 
 The image was then divided into two parts vertically down the middle. Pixels passing the threshold on both sides were counted. If the left side is greater than the right side, the direction is determined as left, and if the right side is greater than the left side, the direction is determined as right. If the pixel value above the threshold on both sides is equal or absent, the direction is not determined.
 
-## 2. Faced Constrains
+## Faced Constrains
 
 In Figure 4.4.3.1 and Figure 4.4.3.2, the device can easily create a depth map. However, the weak point of this algorithm is the details. As you can see in Figure 5.1.1.1, it can only display a keyboard image as a rectangle without detecting its keys. This is because the MiDAS learned model used is simpler (using fewer neurons). Currently, more advanced models of MiDAS are available and open source, but the device we use can only handle the lowest of these models (with the fewest neurons).From here we can conclude that the model we use can only detect simple shapes or similar ones.
 
