@@ -43,8 +43,6 @@ Here how the directory tree should look like:
 
 ## TensorFlow Lite
 
----
-
 Trained model importer to run interference of MiDaS.
 
 To include the library, you only can compile it by [Source File](https://github.com/tensorflow/tensorflow). According to [TensorFlow Lite Documentation](https://www.tensorflow.org/lite/guide), currently can be compiled by CMake and Bazel. I do not recommend doing it in the device itself, you can cross-compile instead. Also, the CMake installation has some problems, so Bazel is the only choice. You can simply pull [the Docker TensorFlow Image](https://hub.docker.com/r/tensorflow/tensorflow/). It comes with installed Bazel and a downloaded Tensorflow source file. After compiling, move the compiled directory to your device then you will able to include to CMake as a shared library.
@@ -72,8 +70,6 @@ Then place the include directory alongside the project.
 
 ## OpenCV
 
----
-
 Library for camera capture and image processing. Currently (11.12.2023), you can simply install dynamic libraries from apt:
 
 ```bash
@@ -83,7 +79,6 @@ $ sudo apt install libopencv-dev
 In another way, you can also compile it from the source. Here the [documentation](https://docs.opencv.org/4.x/d7/d9f/tutorial_linux_install.html)
 
 ## CppLinuxSerial
----
 
 Open source serial port library, nessecary for USB communication between Raspberry Pi and Arduino.
 
