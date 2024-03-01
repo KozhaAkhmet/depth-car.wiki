@@ -1,4 +1,5 @@
 ### Library Verisons and Directory Structure
+---
 | Library         | Version |
 | --------------- | ------- |
 | TensorFlow Lite | v2.12.0 |
