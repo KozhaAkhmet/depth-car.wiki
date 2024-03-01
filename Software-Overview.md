@@ -1,5 +1,5 @@
 ## Optimizations
----
+
 ####  First Python Version
   In the image processing process, the MiDaS model, which is successful in single camera and 2D images, was used. There is an example written in Python programming language for depth estimation with the Ibai Gorordo MiDAS depth model. This example targets Android and iPhone devices. [31] As a result of testing this example on the device we used in the project, it was seen that the program worked with 0.33 FPS. In other words, it can only calculate the depth of one image every 3 seconds. For this reason, it was first planned to translate the code verbatim from the Python programming language into a higher performance language.
   C++ programming language is widely used in embedded software work. It is especially powerful in memory management and real-time work. Considering the features that cannot be realized in Python programming language, such as preventing images from being copied in memory and parallelizing the code, it was decided to rewrite it in C++.
@@ -78,7 +78,7 @@ In this way, the disruption in the image processing process has been largely eli
 TODO add main code
 
 ## Image Processing
----
+
 The next stage after depth map construction is the decision algorithm. The purpose of this algorithm is to recognize objects in a certain proximity and react according to whether those objects are on the right or left.
 
 In the image in figure below, when a certain color limit (masking) is applied to the depth image, we obtain the black-and-white image on the left. At the same time, it can detect which side the shape is located within the rectangular area in the picture. 
