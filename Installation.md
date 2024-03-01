@@ -1,4 +1,4 @@
-### Library Verisons and Directory Structure
+## Library Verisons and Directory Structure
 ---
 | Library         | Version |
 | --------------- | ------- |
@@ -41,7 +41,7 @@ Here how the directory tree should look like:
 └── README.md
 ```
 
-### TensorFlow Lite
+## TensorFlow Lite
 
 ---
 
@@ -51,7 +51,7 @@ To include the library, you only can compile it by [Source File](https://github.
 
 Here is [the Cross-compile Documentation](https://www.tensorflow.org/lite/guide/build_cmake_arm).
 
-#### Preparing Headers for The TensorFlow Lite
+### Preparing Headers for The TensorFlow Lite
 
 >You can find a shared library in: bazel-bin/tensorflow/lite/libtensorflowlite.so.
 >
@@ -70,7 +70,7 @@ $ git clone https://github.com/google/flatbuffers.git # FlatBuffer Repository
 
 Then place the include directory alongside the project.
 
-### OpenCV
+## OpenCV
 
 ---
 
@@ -82,7 +82,7 @@ $ sudo apt install libopencv-dev
 
 In another way, you can also compile it from the source. Here the [documentation](https://docs.opencv.org/4.x/d7/d9f/tutorial_linux_install.html)
 
-### CppLinuxSerial
+## CppLinuxSerial
 ---
 
 Open source serial port library, nessecary for USB communication between Raspberry Pi and Arduino.
@@ -91,7 +91,7 @@ Follow the intallation process from It`s [source code]().
 
 After successful installation place the libraries as shown on the directory tree.
 
-### Execute The Program
+## Execute The Program
 
 Make the build directory
 
