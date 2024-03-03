@@ -6,8 +6,6 @@
 | OpenCV          | v4.6.0  |
 | CppLinuxSerial  | v2.7.1  |
 
-I highly recommend compile and run Midas Estimation first. It is available in [another repository.]()
-
 Here how the directory tree should look like:
 
 ```
@@ -88,6 +86,8 @@ After successful installation place the libraries as shown on the directory tree
 
 ### Execute The Program
 
+Note: You must execute it with GUI (Accessing via Remote Desktop or with monitor). Otherwise, you must comment the *cv::imshow(...)* lines.
+
 Make the build directory
 
 ```bash
@@ -100,6 +100,7 @@ Compile
 ```bash
 $ cmake ..
 $ make
+$ cd ..
 ```
 
  Make the binary executable
