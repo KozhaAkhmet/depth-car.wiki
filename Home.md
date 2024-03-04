@@ -1,4 +1,4 @@
-Welcome to the depth-estimation-car wiki!
+Welcome to the depth-car wiki!
 
 ## About the Project
 
