@@ -2,10 +2,11 @@ Welcome to the depth-car wiki!
 
 ## About the Project
 
- Autonomous Car with the Monocular depth estimation by using MiDAS, TensorFlow Lite and OpenCV on The Raspberry Pi 4. All in C++.
+Depth Car is an autonomous car with Monocular depth estimation using MiDAS, TensorFlow Lite and OpenCV on The Raspberry Pi 4, written in C++.
 
-I highly recommend to try Midas Depth estimation first. I have explained the installation of dependencies for depth estimation only. They are available in [another repository](https://github.com/KozhaAkhmet/MiDaS-v2.1-small-cpp).
+This project uses Midas Depth Estimation as a core part of the project. So it is recommended to have basic knowledge about it. 
+There is an example repository that explains the model and installation steps. The repository is available at [Midas Cpp Example](https://github.com/KozhaAkhmet/MiDaS-v2.1-small-cpp).
 
-The detection here, is a simple algorithm. It extracts particular layer from the calculated estimation and become a binary image. Then by counting the pixels of the right and left robot makes the decision to go right or left.
+The detection uses a simple algorithm, which extracts a particular layer from the calculated estimation and stores it as a binary vector. The robot then calculates whether to move left or right by calculating and analyzing the number of pixels on the image.
 
-In this project my goal was to achieve simplest and fastest as possible solutions but only with C++. This is my bachelor's graduation project **"Making an Autonomous Car with Depth Estimation"**.  
+The aim of the project is to achieve a simple yet fast solution suitable to run on Raspberry Pi 4+ devices using C++ only. This project is developed as my bachelor's degree graduation project **"Making an Autonomous Car with Depth Estimation"**.  
