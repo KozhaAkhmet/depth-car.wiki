@@ -1,116 +1,90 @@
 ## Library Versions and Directory Structure
 
-| Library         | Version |
-| --------------- | ------- |
-| TensorFlow Lite | v2.12.0 |
-| OpenCV          | v4.6.0  |
+| Library               | Version |
+| ---------------- | ------- |
+| TensorFlow Lite| v2.12.0 |
+| OpenCV             |  v4.6.0  |
 | CppLinuxSerial  | v2.7.1  |
 
-Here how the directory tree should look like:
+The directory structure:
 
 ```
 .
 ├── CMakeLists.txt
 ├── lib
 │   ├── CppLinuxSerial ( Optional )
-│   │   └── ...
 │   ├── object_detection
-│   │   ├── object_detection.h
-│   │   ├── object_detection.cpp
-│   │   └── CMakeLists.txt
 │   ├── flatbuffers_include
 │   │   └── flatbuffers
-│   │       └── ...
 │   ├── midas_cpp
-│   │   ├── CMakeLists.txt
-│   │   ├── midas.cpp
-│   │   └── midas.h
 │   ├── tensorflow_include
-│   │   └── ...
 │   └── tensorflow_src
-│       └── ...
 ├── ArduinoSerial
-│   └── ArduinoSerial.ino 
-├── opencv_example
-│   ├── CMakeLists.txt
-│   ├── models
-│   │   └── midasModel.tflite
-│   └── opencv_example.cpp
-└── README.md
+└──opencv_example
 ```
 
 ## TensorFlow Lite
-
 Trained model importer to run interference of MiDaS.
 
-To include the library, you only can compile it by [Source File](https://github.com/tensorflow/tensorflow). According to [TensorFlow Lite Documentation](https://www.tensorflow.org/lite/guide), currently can be compiled by CMake and Bazel. I do not recommend doing it in the device itself, you can cross-compile instead. Also, the CMake installation has some problems, so Bazel is the only choice. You can simply pull [the Docker TensorFlow Image](https://hub.docker.com/r/tensorflow/tensorflow/). It comes with installed Bazel and a downloaded Tensorflow source file. After compiling, move the compiled directory to your device then you will able to include to CMake as a shared library.
+The library can be included by compiling it from the source. The steps are available at [Source File](https://github.com/tensorflow/tensorflow). 
+The library provides build tool solutions with CMake and Bazel. For more information check out the official [documentation](https://www.tensorflow.org/lite/guide).
 
-Here is [the Cross-compile Documentation](https://www.tensorflow.org/lite/guide/build_cmake_arm).
+The compilation on the device is not recommended due to its low power. Prefer compiling with cross-compilation through a more powerful machine. 
+
+The CMake installation may cause some problems, use Bazel in such cases. There is also a docker image available to provide a simpler development at [here](https://hub.docker.com/r/tensorflow/tensorflow/).  The image includes Bazel and Tensorflow source code. 
+
+After compilation, move the directory to your device and include CMake as a shared library. For more information check out the [the cross-compilation documentation](https://www.tensorflow.org/lite/guide/build_cmake_arm).
 
 ### Preparing Headers for The TensorFlow Lite
 
->You can find a shared library in: bazel-bin/tensorflow/lite/libtensorflowlite.so.
+>You can find a shared library in `bazel-bin/tensorflow lite/libtensorflowlite.so`.
 >
->Currently, there is no straightforward way to extract all header files needed, so you must include all header files in tensorflow/lite/ from the TensorFlow repository. Additionally, you will need header files from FlatBuffers and Abseil.
+>Currently, there is no straightforward way to extract all header files needed, so you must include all header files in `tensorflow/lite/` from the TensorFlow repository. Additionally, you will need header files from FlatBuffers and Abseil. *[ From  TensorFlow Lite for ARM boards](https://www.tensorflow.org/lite/guide/build_arm)*
 
-*[- From  TensorFlow Lite for ARM boards](https://www.tensorflow.org/lite/guide/build_arm)*
+A script is available [here](source2include.sh) to automate header file extraction from the source.
 
-To extract all header files from the source I added [the script](source2include.sh) that does exactly it.
-
-After, you need to clone the flatbuffer repository to include their header files too. We need only the include directory in the flatbufffer source file, 
-
+Clone the flatbuffer repository to include their header files. 
 ```bash
-
 $ git clone https://github.com/google/flatbuffers.git # FlatBuffer Repository
 ```
-
-Then place the include directory alongside the project.
+Place the include directory alongside the project.
 
 ## OpenCV
 
-Library for camera capture and image processing. Currently (11.12.2023), you can simply install dynamic libraries from apt:
+OpenCV provides features such as camera capture and image processing.  The library is available at most Debian-based distributions through apt as of December 2023.
 
 ```bash
 $ sudo apt install libopencv-dev
 ```
-
-In another way, you can also compile it from the source. Here the [documentation](https://docs.opencv.org/4.x/d7/d9f/tutorial_linux_install.html)
+The library is also available as a source. Check out the [documentation](https://docs.opencv.org/4.x/d7/d9f/tutorial_linux_install.html) to compile from the source.
 
 ## CppLinuxSerial
+CppLinuxSerial is an open-source serial port library for USB communication between Raspberry Pi and Arduino.
 
-Open source serial port library, nessecary for USB communication between Raspberry Pi and Arduino.
+Follow the installation process from it's [source code]().
 
-Follow the intallation process from It`s [source code]().
-
-After successful installation place the libraries as shown on the directory tree.
+After the installation, place the libraries as shown on the directory tree.
 
 ### Execute The Program
 
-Note: You must execute it with GUI (Accessing via Remote Desktop or with monitor). Otherwise, you must comment the *cv::imshow(...)* lines.
+Note: The application requires a display server to run which can be accessed via Remote Desktop or a plugged monitor. Comment the *cv::imshow(...)* lines to run headless. 
 
-Make the build directory
-
+Make the build directory.
 ```bash
 $ mkdir build
 $ cd build
 ```
-
 Compile 
-
 ```bash
 $ cmake ..
 $ make
 $ cd ..
 ```
-
- Make the binary executable
-
+ Make the binary executable.
 ```bash
 $ sudo chmod +x build/opencv_example/opencv_example
 ```
-
-Now execute
-
+Run the program.
 ```bash
-$ sudo ./build/opencv_example/opencv_example # Here you should use sudo to able to access the camera.
+$ sudo ./build/opencv_example/opencv_example # Requires privileges to access the camera
 ```
