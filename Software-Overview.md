@@ -1,7 +1,7 @@
 ## Optimizations
 
 ###  Initial Python Version
-   The image processing with the Midas model is known as successful for single-camera and 2D images. There is an example written in Python programming language for depth estimation, [Ibai Gorordo`s MiDAS depth estimation](https://github.com/ibaiGorordo/Midasv2_1_small-TFLite-Inference). This example targets Android and iPhone devices. As a result of testing this example on the Raspberry Pi, we used in the project, it was seen that the program worked with ~0.33 FPS. In other words, it can only calculate the depth of one image every 3 seconds. For this reason, it was first planned to translate the code verbatim from the Python programming language into a higher-performance language.
+   The image processing with the Midas model is known as successful for single-camera and 2D images. There is an example written in Python programming language for depth estimation, [Ibai Gorordo`s MiDAS depth estimation](https://github.com/ibaiGorordo/Midasv2_1_small-TFLite-Inference). This example targets Android and iPhone devices. As a result of testing this example on the Raspberry Pi, it was seen that the program worked with ~0.33 FPS. In other words, it can only calculate the depth of one image every 3 seconds. For this reason, it was first planned to translate the code verbatim from the Python programming language into a higher-performance language.
 
   C++ programming language is widely used in embedded software work. It is especially powerful in memory management and real-time work. Considering the features that cannot be realized in Python programming language, such as preventing images from being copied in memory and parallelizing the code, it was decided to rewrite it in C++.
 

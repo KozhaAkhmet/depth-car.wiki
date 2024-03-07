@@ -19,8 +19,8 @@ The directory structure:
 │   ├── midas_cpp
 │   ├── tensorflow_include
 │   └── tensorflow_src
-├── ArduinoSerial
-└──opencv_example
+├── opencv_example
+└── ...
 ```
 
 ## TensorFlow Lite
@@ -29,7 +29,7 @@ Trained model importer to run interference of MiDaS.
 The library can be included by compiling it from the source. The steps are available at [Source File](https://github.com/tensorflow/tensorflow). 
 The library provides build tool solutions with CMake and Bazel. For more information check out the official [documentation](https://www.tensorflow.org/lite/guide).
 
-The compilation on the device is not recommended due to its low power. Prefer compiling with cross-compilation through a more powerful machine. 
+**The compilation on the device is not recommended due to its low power. Prefer compiling with cross-compilation through a more powerful machine.**
 
 The CMake installation may cause some problems, use Bazel in such cases. There is also a docker image available to provide a simpler development at [here](https://hub.docker.com/r/tensorflow/tensorflow/).  The image includes Bazel and Tensorflow source code. 
 

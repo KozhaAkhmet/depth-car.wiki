@@ -1,4 +1,4 @@
-**Depth-Car** _A 4 wheel drive car with monocular depth edtimation._
+**Depth-Car** _A four wheel drive car with monocular depth edtimation._
 
 <i>Developed by <a href="https://github.com/KozhaAkhmet">Kozha Akhmet Abdramanov</a>
 
