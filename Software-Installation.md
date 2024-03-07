@@ -61,7 +61,7 @@ The library is also available as a source. Check out the [documentation](https:/
 ## CppLinuxSerial
 CppLinuxSerial is an open-source serial port library for USB communication between Raspberry Pi and Arduino.
 
-Follow the installation process from it's [source code]().
+Follow the installation process from it's [source code](https://github.com/gbmhunter/CppLinuxSerial).
 
 After the installation, place the libraries as shown on the directory tree.
 
