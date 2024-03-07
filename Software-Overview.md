@@ -1,7 +1,7 @@
 ## Optimizations
 
-###  First Python Version
-   The image processing with the Midas model is known as successful for single-camera and 2D images. There is an example written in Python programming language for depth estimation, [Ibai Gorordo`s MiDAS depth estimation](https://github.com/ibaiGorordo/Midasv2_1_small-TFLite-Inference). This example targets Android and iPhone devices. As a result of testing this example on the Raspberry Pi we used in the project, it was seen that the program worked with ~0.33 FPS. In other words, it can only calculate the depth of one image every 3 seconds. For this reason, it was first planned to translate the code verbatim from the Python programming language into a higher-performance language.
+###  Initial Python Version
+   The image processing with the Midas model is known as successful for single-camera and 2D images. There is an example written in Python programming language for depth estimation, [Ibai Gorordo`s MiDAS depth estimation](https://github.com/ibaiGorordo/Midasv2_1_small-TFLite-Inference). This example targets Android and iPhone devices. As a result of testing this example on the Raspberry Pi, we used in the project, it was seen that the program worked with ~0.33 FPS. In other words, it can only calculate the depth of one image every 3 seconds. For this reason, it was first planned to translate the code verbatim from the Python programming language into a higher-performance language.
 
   C++ programming language is widely used in embedded software work. It is especially powerful in memory management and real-time work. Considering the features that cannot be realized in Python programming language, such as preventing images from being copied in memory and parallelizing the code, it was decided to rewrite it in C++.
 
@@ -35,13 +35,13 @@ When this solution is used, it has been observed that performance increases. Dep
 
 ### Image Capture
 
-After successfully achieving to process images on the device, a latency problem was discovered. Since the images were not in sync with the image processing, the device was calculating the depths of the older images.
+After successfully processing images on the device, a latency problem was discovered. Since the images were not in sync with the image processing, the device was calculating the depths of the older images.
 
 The reason for this was that the system where the OpenCV library took the image from the camera and processed the image was on the same thread. During the image processing, OpenCV accumulates the captured images and then gives one of the waiting images when the image processing is completed. While this problem may not be seen on devices with a powerful GPU, it can be countered in embedded systems where the processor power is smaller. To prevent OpenCV's visual queue from getting clogged while processing images, the method shown below was applied.
 
 ![](media/ImageCapture.png)
 
-To solve this problem, camera capture and image processing were divided into different threads and processing was performed asynchronously. The fact that the image capture from the camera and the image processing work independently of each other prevents the camera from accumulating images and ensures that the image processing starts from the last captured image in real time.
+To solve this problem, camera capture and image processing were divided into different threads and processing was performed asynchronously. The fact that the image capture from the camera and the image processing work independently of each other prevents the camera from accumulating images and ensures that the image processing starts from the last captured image in real-time.
 
 The processing of the asynchronous function can be seen in the given software. The response of the function sent to run in parallel with std::future, which can be received after a while.
 
@@ -85,7 +85,7 @@ In this way, the disruption in the image processing latency has been largely eli
 
 The next stage after depth map construction is the detection algorithm. The purpose of this algorithm is to recognize objects in a certain proximity and react according to whether those objects are on the right or left.
 
-In the image in the figure below, when a certain color limit (masking) is applied to the depth image, we obtain the black-and-white image on the left. At the same time, it can detect which side the shape is located within the rectangular area in the picture. 
+In the image in the figure below, when a certain colour limit (masking) is applied to the depth image, we obtain the black-and-white image on the left. At the same time, it can detect which side the shape is located within the rectangular area in the picture. 
 
 ![](media/2024-02-07%2012-04-40-f001880.png)
 
@@ -93,11 +93,11 @@ The image was then divided into two parts vertically down the middle. Pixels pas
 
 ## Faced Constraints
 
-In the examples, you can see that the device can easily create a depth map. However, the weak point of this algorithm is the details. As you can see in figure below, it can only display a keyboard image as a rectangle without detecting its keys. This is because used MiDAS learned model is much more simpler or we can say have less neurons. Currently, more advanced models of MiDAS are available and open source, but the Raspberry Pi 4 we use, can only handle the lowest of these models.From here we can conclude that the model can only detect simple shapes or similar ones.
+In the examples, you can see that the device can easily create a depth map. However, the weak point of this algorithm is the details. As you can see in the figure below, it can only display a keyboard image as a rectangle without detecting its keys. This is because used MiDAS learned model is much simpler or we can say has fewer neurons. Currently, more advanced models of MiDAS are available and open source, but the Raspberry Pi 4 we use, can only handle the lowest of these models. From here we can conclude that the model can only detect simple shapes or similar ones.
 
 ![](media/Details.png)
 
-Another situation encountered is that this depth map is referenced according to the image. In other words, it makes close or distant estimates based on the objects in the picture, and this is not the same as actual distance measurements. The figure below shows that the depth map of the upper part of the box is very close (Painted in yellow). However, in the picture in the figure above, taken by pointing the camera only downwards, it shows that the box is far away (painted in dark colors). Accordingly, we have to make the ground as a reference by looking down the camera.
+Another situation encountered is that this depth map is referenced according to the image. In other words, it makes close or distant estimates based on the objects in the picture, and this is not the same as actual distance measurements. The figure below shows that the depth map of the upper part of the box is very close (Painted in yellow). However, the picture in the figure above, taken by pointing the camera only downwards, shows that the box is far away (painted in dark colours). Accordingly, we have to make the ground as a reference by looking down at the camera.
 
 ![](media/Reference.png)
 ![](media/Reference2.png)
@@ -112,7 +112,7 @@ The Arduino is connected to the motor driver module. It uses various external li
 
 ### Communication of Raspberry Pi and Arduino
 
-The devices are connected and communicating with each other. The Raspberry Pi sends the movements to Arduino unidirectionally. This communication is done via UART protocol over the serial port.
+The devices are connected and communicate with each other. The Raspberry Pi sends the movements to Arduino unidirectionally. This communication is done via UART protocol over the serial port.
 
 UART is a serial communication protocol that enables data communication between computers, microcontrollers and other digital devices.
 
@@ -146,7 +146,7 @@ void send_to_port(mn::CppLinuxSerial::SerialPort& serPort, const DETECTION_POS& 
 
 ### Arduino Driving Algorithm
 
-A finite state machine-like system is used in Arduino movements. It constantly changes its direction according to the "direction" keyword in the received message.
+A finite-state machine-like system is used in Arduino movements. It constantly changes its direction according to the "direction" keyword in the received message.
 
 ```cpp
  if (Serial.available() > 0) {
@@ -187,17 +187,17 @@ void turn_left() {
 
 ## My Opinion and What`s Next?
 
-I had so much fun by working on this project. The most exciting was to work in between software and hardware. Also, combining divergent areas in a simplest way was very good too.
+I had so much fun working on this project. The most exciting was to work in between software and hardware. Also, combining divergent areas most simply was very good too.
 
-But, working on every aspect have it downsides as well. Some of them was implementing PID for DC motor with encoders. I worked on it and it came out successful on single motor but not for all. I had tried to reach relevant professors to work on it. At the end i had not much time left.
+But, working on every aspect has its downsides as well. Some of them were implementing PID for DC motors with encoders. I worked on it and it came out successful on a single motor but not for all. I tried to reach relevant professors to work on it. In the end, I did not have much time left.
 
-For this particular idea, there is "speed" parameter in JSON data. Currently, it stays unused.
+For this particular idea, there is a "speed" parameter in JSON data. Currently, it stays unused.
 
 Also, there was an idea to use only one power supply. Unfortunately, it ends up in the same way.
 
-These problems are simple in reality but different in itself. You can try to add these ones.
+These problems are simple in reality but different in themselves. You can try to add these.
 
-I had thing that was more budget problem like,
+I had the thing that was more of a budget problem like,
 - Using external GPU or TPU. 
 - Using NVIDIA Jetson instead of Raspberry
 - More reliable motors, DC motors with encoders, brushless motors etc.
